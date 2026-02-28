@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OK Riders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Creato+Display:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script type="module" crossorigin src="/OkRiders/assets/index-DMkuTzMR.js"></script>
+  <link rel="stylesheet" crossorigin href="/OkRiders/assets/index-j6r3z_wk.css">
+</head>
+
+<body>
+  <header class="header bg-black w-full flex items-center justify-between" style="height: 100px; padding: 0 150px;">
+    <div class="logo">
+      <img src="/OkRiders/assets/logo-GofD2Moj.png" alt="OK RIDERS" class="h-10">
+    </div>
+    <div class="flex items-center gap-6">
+      <button class="prihlaseni-btn">
+        PŘIHLÁŠENÍ
+      </button>
+      <button class="hamburger-btn" id="hamburger-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menu-overlay">
+    <div class="menu-content">
+      <div class="menu-left">
+        <nav class="menu-nav">
+          <a href="#" class="menu-link">O APLIKACI</a>
+          <a href="#" class="menu-link">REGISTRACE</a>
+          <a href="#" class="menu-link">SLEVY A BENEFITY</a>
+          <a href="#" class="menu-link">FUNKCE APLIKACE</a>
+          <a href="#" class="menu-link">FAQ</a>
+          <a href="#" class="menu-link">KONTAKT</a>
+        </nav>
+      </div>
+
+      <div class="menu-right">
+        <div class="menu-qr-section">
+          <div class="menu-qr-box">
+            <img src="data:image/png;base64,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" alt="QR Code" class="menu-qr-code">
+            <img src="data:image/png;base64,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" alt="App Store" class="menu-app-store-badge">
+          </div>
+          <div class="menu-qr-box">
+            <img src="data:image/png;base64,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" alt="QR Code" class="menu-qr-code">
+            <img src="/OkRiders/assets/googlePlay-Dqs714zp.png" alt="Google Play" class="menu-google-play-badge">
+          </div>
+        </div>
+
+        <div class="menu-right-content">
+          <div class="menu-social">
+            <a href="#" class="menu-social-icon"><img src="/OkRiders/assets/instagram-9y4SUahD.svg" alt="Instagram"></a>
+            <a href="#" class="menu-social-icon"><img src="data:image/svg+xml,%3csvg%20width='16'%20height='30'%20viewBox='0%200%2016%2030'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M12.646%204.93363H15.4397V0.208087C14.0871%200.0674311%2012.728%20-0.00201249%2011.368%204.43786e-05C7.32608%204.43786e-05%204.56208%202.46684%204.56208%206.98434V10.8777H0V16.1679H4.56208V29.7204H10.0306V16.1679H14.5779L15.2614%2010.8777H10.0306V7.50444C10.0306%205.94412%2010.4467%204.93363%2012.646%204.93363Z'%20fill='%23FAFAFA'/%3e%3c/svg%3e" alt="Facebook"></a>
+            <a href="#" class="menu-social-icon"><img src="data:image/svg+xml,%3csvg%20width='30'%20height='30'%20viewBox='0%200%2030%2030'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M25.052%2025.0621H20.7024V18.2367C20.7024%2016.6091%2020.6684%2014.5175%2018.4279%2014.5175C16.1598%2014.5175%2015.8142%2016.2829%2015.8142%2018.1163V25.0612H11.4591V11.0271H15.6424V12.9414H15.6984C16.2829%2011.8358%2017.7046%2010.6733%2019.8257%2010.6733C24.2378%2010.6733%2025.0566%2013.5783%2025.0566%2017.3554V25.0612L25.052%2025.0621ZM6.53871%209.10916C5.13539%209.10916%204.01053%207.97419%204.01053%206.57639C4.01053%205.18318%205.13999%204.05005%206.53871%204.05005C7.93743%204.05005%209.07056%205.18318%209.07056%206.57639C9.07056%207.97419%207.93743%209.10916%206.53871%209.10916ZM8.72042%2025.0621H4.35608V11.028H8.72042V25.0621ZM27.2356%200H2.16885C0.971387%200%200%200.947492%200%202.12014V27.2889C0%2028.4615%200.971387%2029.409%202.16885%2029.409H27.231C28.4266%2029.409%2029.4081%2028.4615%2029.4081%2027.2889V2.12014C29.4081%200.947492%2028.4266%200%2027.231%200L27.2356%200Z'%20fill='%23FAFAFA'/%3e%3c/svg%3e" alt="LinkedIn"></a>
+          </div>
+
+          <div class="menu-brands">
+            <div class="menu-brand-item">
+              <p class="menu-brand-text">Inzerujte s námi</p>
+              <img src="/OkRiders/assets/brandcarsLogo-BQ5ZUC_1.svg" alt="Brand Cars" class="menu-brand-logo">
+            </div>
+            <div class="menu-brand-item">
+              <p class="menu-brand-text">Vydělávejte s námi</p>
+              <img src="/OkRiders/assets/brandriderLogo-DCKBujeu.svg" alt="Brand Riders" class="menu-brand-logo">
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-footer-links mobile-only-flex">
+          <a href="#" class="menu-footer-link">Slovník pojmů</a>
+          <a href="#" class="menu-footer-link">Ochrana osobních údajů</a>
+          <a href="#" class="menu-footer-link">Dokumenty ke stažení</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <img src="/OkRiders/assets/badgeRed-D9scISeG.png" alt="Badge" class="floating-badge" style="top: 45%; right: 48%;">
+    <img src="/OkRiders/assets/badgeBlue-Db-cBATC.png" alt="Badge" class="floating-badge" style="top: 22%; right: 38%;">
+    <img src="/OkRiders/assets/badgeYellow-DTdbj3oe.png" alt="Badge" class="floating-badge" style="top: 100%; right: 44%;">
+    <img src="/OkRiders/assets/badgeOrange-C_z57tsK.png" alt="Badge" class="floating-badge badge-orange" style="top: 85%; right: 13%;">
+    <img src="/OkRiders/assets/badgeGreen-CMP1eF5D.png" alt="Badge" class="floating-badge" style="top: 60%; right: 3%;">
+
+    <div class="hero-content overflow-visible">
+      <h1 class="hero-title ">
+        REVOLUCE<br>
+        V UŽÍVÁNÍ<br>
+        AUTOMOBILU
+      </h1>
+      <p class="hero-description">
+        Jedinečná aplikace plná nástrojů a slev, díky<br>
+        které budete mít své auto pod kontrolou.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-download">
+          STÁHNOUT APKU
+        </button>
+        <button class="btn-learn-more">
+          ZJISTIT VÍCE
+        </button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="green-badge">
+        <span>APLIKACE<br>ZDARMA</span>
+      </div>
+      <img src="/OkRiders/assets/handwithphone-4rE2dhvp.png" alt="Hand with phone">
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="features-content">
+      <h2 class="features-title">
+        KOMPLEXNÍ APLIKACE<br>
+        PRO MOTORISTY
+      </h2>
+      <p class="features-subtitle">
+        Vše pro vaše auto v jedné apce.
+      </p>
+
+      <div class="features-tags">
+        <span class="feature-tag gradient-orange">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAARCAYAAAA7bUf6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFeSURBVHgB7VJBTsJQEH1TCi4kad0KxL902RvIEfAGeAM8gd4APIF4Are6Em+AJ6CNEuLKLwGDofxxPqFYaYkcgJcmnfdn5v2Z+UPYgmrl5CnNJ1M61zrUebFurkBV1cFcT5+Vywi0Rm9nEddFP55R/U8lM7xgCyhNlCCOoZihLC8QPPtfMD6XwYRQfHo4DPsZkeqxuiKHWxLgp3zaJqyS7fnaJ1yDqfs6DC/X7TAhIlBPrEbROGowGkR5Zfu+8suH/MFGZsMmzLRTqagmgW/dIh0t5mgzWBFTp1BCFM+5LTfpyRculiKgprR0l+QWEsPzfE+qgWG8S0UdOyImepCWvsW+Ftdp6YAebYx8z+OxzlaSoFZTDTZ8v6J9EbEzCJbMUOttFN5s5mSf2OAsxTSlrmEYhRxkROTi4NemrohEyeKRQ0GeiJM9Yh/bEexUCRbUSsypbKkvkpvbu8f/+AFiboXTMmlaGwAAAABJRU5ErkJggg==" alt="" class="tag-icon">
+          Upozornění
+        </span>
+        <span class="feature-tag gradient-yellow">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAMCAYAAAC9QufkAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABsSURBVHgB7dHBCYAwEETRmWAXBrQjW9AKbMEStARLsCMRvAfBm2TUq2IgOfuuy18WltaWPaQWDwasl3UeEUCbF/oayqsnjXstJuZtxxSMg6TOINF1UZkc3/44NibhkMB777LrYQ2FCpEOcTgBSw4deoupW+4AAAAASUVORK5CYII=" alt="" class="tag-icon">
+          Skener dokumentů
+        </span>
+        <span class="feature-tag gradient-blue">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAALCAYAAABPhbxiAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAADhSURBVHgBjVHbEYIwEEyAf+GfR+zAElICHYgVKBWoHdCBlkAHUgIdRKEBBv6Je4gzGRyQnTnucrd7j4EzIAiCmHN+Q+iyZaRVVWUUcPpEUfTQWpMom1OgTs0lhN6QEEAYhhq2XxoFmiSe7/uS3k7f9+dhNOcxCnJOCN7gbds+whUcZEUN2Xo0bdtuLUNUwi5UmDJxX4aN8vHpep63sYxVTjj8CkIx0ZV1XafIp2aSVtVj/IRR14T9/pY7hAKTJfvcKUzhapDQMe7I0bX5o0m+gTMKRNd1hwZYUmG7HXml1OsNhWRSh8YgiOgAAAAASUVORK5CYII=" alt="" class="tag-icon">
+          Automobil v kapse
+        </span>
+        <span class="feature-tag gradient-teal">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAOCAYAAAAbvf3sAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAD1SURBVHgBlZLLDYMwEERtiwNHGgC5hVQQUklCBUkppANSQegA6IAOQoADR8SJj4CMkYmQZeUzEsJm37I7a1OyEefcnabJxfI8z3NKKQ0YY0kGrQwFZAG6ILgH5BKNEAsRC/M8v1HHcWbyuwJG/tS3hBpPuv1gfICzvu8PpmkSeHzoKmRyQpkC39UKoqy1bAzjideubVtLwhH2fIUxqZphZLHccwEMw8B1sBDYlMrDihSjtQqLNpum2TEcYrypQmR7Kiwq+jW0mO66zpNmtULvQVmWV7FeEqqqWqaiSwLsF0XhvX2ogG3bJ1y4o/AxjqOPPyfb+AuB+oYlo9fhwwAAAABJRU5ErkJggg==" alt="" class="tag-icon">
+          Srovnávácí pojištění
+        </span>
+        <span class="feature-tag gradient-green">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAANCAYAAAB/9ZQ7AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAD6SURBVHgBtVE7UsNADH1aLzTMMC53sDNRScsJCCfgCMlNCCdhcgROQFo6cgLWHaUGwgwFtqJ1YufTZFLkFft5elrpaQkblAW/AToC6bNTJ0r6BIX8/NKdSJSkyVphySMTTtdpZGfcKhBszy89fX0v5T1FXFq8xwcR2mxVRAXFrqLWmOMQITAXgcd5znm6D274sQx8v6uhQTH8tJLcM0pTJVQEfelFQEy9u0ZxFN1jvm7owQPDLvAPVG1gbbTF8g+LNBFv5pgU4y5w0eBVM8gud32FuQhm3txbCZ1sXVA0rtrjUtfAzOEEnE/sa/uhDDTpmQwL42SP20xoBaBlV+kWQIVBAAAAAElFTkSuQmCC" alt="" class="tag-icon">
+          Slevy a benefity
+        </span>
+        <span class="feature-tag gradient-red">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPCAYAAAA71pVKAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAF7SURBVHgBjVJBUsJAEJxd8GQJ6w0rQcYf4AvAm0d/oNw88gR5AfgC8AXmB+gLlKMnFkxKbqYoKS0gO06CgQSEYqpSmZ3tnunpWoA9oljEmzhHRBXn2X3IZKhtnaDKZICCGZS5VNtJ5gllBl5zqggIhKSmIT4ZUY8xmQQY1SpAc+RzuUvG36ZUABTy+eO38djXMizYNrbmM+rH33QKlQVU9tYVCQEIxlQKBUQRGWKV+saQI0g64fnrB3o8HGdTemRwaNDSpFC2+6Hvo0Y8tQpE3XkgzkYjrf/ZXbGaTyLqRFqEhHdPR4aJooVtNuSK89ckSYLoDD39EK1llbquN7gIc6VQ+b72F2S7xF0TslILUsN1h3dJFeyjv7zmrhS5aKgFUg4EUBNS7ooa7635vsl/YAXnK3V/MfmWjYMDcNaHTybgZLOgmVheV7h8JEeH9BLMN+Vvq6fIrB2BNgHb6ikyBKIKuyJDTxtkKUQ9IPC9kX7exT21sR4A+MnaL1JXpO8dv4XvAAAAAElFTkSuQmCC" alt="" class="tag-icon">
+          Asistence u nehody
+        </span>
+        <span class="feature-tag gradient-cyan">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAALCAYAAABPhbxiAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAADVSURBVHgBlZBREsEwFEXfy/Dfzxo1nh1YQizFEuzAFqwAKzBWUHZgB1qj9NM39a6mMzGtYXA/krlJzuQkHHUlJoKl37M5ZunI/Am5WDe0fAMoMcwb3xWwzCR1AsCizWbWAMtclGjri2GyeIGy02HsO0fdPuhL6lB5PobyuqFKytN3YJanSxEJiivNWWlWgHatmhrBNN9UKC3zPEkq6Ia4VAsK8MStfVT1ek8IFNyVRw6qLqoU/4Sqz3HDoDPo18H9eZ+6uRfJShXDV+hrolBsGIq823sAfr+DRzKkw9AAAAAASUVORK5CYII=" alt="" class="tag-icon">
+          <span class="tag-text">Elektronický <br class="mobile-only"><span class="nowrap">záznam o nehodě</span></span>
+        </span>
+        <span class="feature-tag gradient-yellow">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAE8SURBVHgBjVExUgJBEOzZOygTFTOU01teID+QH6A/IDXTF4A/IDTEFyAvEEIzDM2uLIhZy+LQ4m7G2bMuk4JOdmu2Z6e7h6CwiixDV1g6xsCKoObreiZESAxoaCqYJgqKItvXlx52gICEQTfB0eHxC/ZDTScdGIIM9mxAxhgHJjh5rVTpnUBet/2H59TbI8jcpilmFJ3Fo7BK996Qf22eNuOSuVzLp3OJ83f12gajTVHDqgdpQ+hZE5ow8FY2aErWAJcCtAoO0x1porV8wz0WutYI7Rb5E9FoF4vkSWO96M/nH31ftQ3bygUx898edKL7SjH1svzHmx906TyKlxA4Ihp4OWGImdopdHuSLrRFgg5IupzLkOp1a8NARih0bocmNVitzQOVBS8nI1xJztYYU0hiZgcxs9U3xmVav3CwjAgsZFy2AAAAAElFTkSuQmCC" alt="" class="tag-icon">
+          Možnost výdělku
+        </span>
+      </div>
+
+      <div class="features-phones">
+        <img src="/OkRiders/assets/phoneLeft-C0AvtK1t.png" alt="Benefity" class="phone-img">
+        <img src="/OkRiders/assets/phoneMid-QsgdqKya.png" alt="Aktuality" class="phone-img phone-center">
+        <img src="/OkRiders/assets/phoneRight-BAiiMuD-.png" alt="Moje Auta" class="phone-img">
+      </div>
+    </div>
+  </section>
+
+  <section class="download">
+    <div class="download-content">
+      <div class="download-left">
+        <div class="download-header">
+          <img src="/OkRiders/assets/appLogo-Dp1pwSOL.png" alt="App Logo" class="app-logo">
+          <h2 class="download-title">
+            STAHUJTE, REGISTRUJTE<br>
+            SE A UŽÍVEJTE VŠECHNY<br>
+            FUNKCE A SLEVY
+          </h2>
+        </div>
+
+        <div class="qr-boxes desktop-only">
+          <div class="qr-box">
+            <img src="data:image/png;base64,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" alt="QR Code" class="qr-code">
+            <img src="data:image/png;base64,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" alt="App Store" class="store-badge app-store-badge">
+          </div>
+          <div class="qr-box">
+            <img src="data:image/png;base64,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" alt="QR Code" class="qr-code">
+            <img src="/OkRiders/assets/googlePlay-Dqs714zp.png" alt="Google Play" class="store-badge google-play-badge">
+          </div>
+        </div>
+
+        <div class="store-badges mobile-only-flex">
+          <img src="data:image/png;base64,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" alt="App Store" class="store-badge app-store-badge">
+          <img src="/OkRiders/assets/googlePlay-Dqs714zp.png" alt="Google Play" class="store-badge google-play-badge">
+        </div>
+      </div>
+
+      <div class="download-right">
+        <img src="/OkRiders/assets/downloadRight-DyfKUJfJ.png" alt="Download" class="download-image">
+      </div>
+    </div>
+  </section>
+
+  <section class="register">
+    <div class="register-content">
+      <div class="register-left">
+        <img src="/OkRiders/assets/iMac2-CkGmoknR.png" alt="iMac" class="imac-image">
+      </div>
+
+      <div class="register-right">
+        <h2 class="register-title">DOSTUPNÉ TAKÉ PRO DESKTOP</h2>
+        <p class="register-description">Zaregistrujte se zde</p>
+
+        <form class="register-form">
+          <div class="form-row">
+            <input type="text" placeholder="Jméno" class="form-input">
+            <input type="text" placeholder="Příjmení" class="form-input">
+          </div>
+          <div class="form-row">
+            <input type="tel" placeholder="Telefon" class="form-input">
+            <input type="email" placeholder="E-mail" class="form-input">
+          </div>
+          <div class="form-divider"></div>
+
+          <div class="form-row-password">
+            <input type="password" placeholder="Heslo" class="form-input">
+            <input type="password" placeholder="Heslo znovu" class="form-input">
+          </div>
+
+
+          <div class="form-checkbox">
+            <label class="checkbox-label" for="terms">
+              <input type="checkbox" id="terms" class="checkbox-input">
+              <span class="checkbox-text">Souhlasím se zpracováním svých osobních údajů dle Zásad ochrany osobních údajů
+                a s předáním údajů obchodním partnerům za účelem poskytování benefitů. Beru na vědomí, že svůj souhlas
+                mohu kdykoli odvolat.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="register-button">ZAREGISTROVAT SE</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits">
+    <div class="benefits-header">
+      <div class="benefits-title-wrapper">
+        <h2 class="benefits-title">SLEVY</h2>
+        <h2 class="benefits-subtitle">A BENEFITY</h2>
+        <p class="benefits-description">
+          Získejte jedinečné slevy pro motoristy. Díky velké komunitě řidičů dosáhneme na ceny, které jako jednotlivec
+          nezískáte. Mějte výhody jako firmy s velkým vozovým parkem.
+        </p>
+      </div>
+      <div class="benefits-promo">
+        <div class="promo-icon">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAmCAYAAAClI5npAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAS6SURBVHgBtVfvbhtFEJ9Z2xQkJByhIiACHSChUEHjIFEaFSnniA9ISCh9AocnoH2CxE9QngDCE6T9wsfG+QAo344iICJIvogWKoSUID5Ayd0OM7O79tnYzZ2bTmLf3t3u7G/nz2/GeP+jeUIAshbAWvxz/su7c3CK/PTOa+tE+AnPb4GFPllz64F50F1K0mOoKIY/qY4QGQc0+3Gz+bAFB5df3eDLZzx5kXHzH77C39ca2bltmEEMIKTEWpC1CIInn3p6cdrkfhwxONyUMfEiHoMb69fKd28uxFBRDCvaFT0k2hhEDnB12uTsH2jpAOUP3e5iA/eN1toYKooBY3pOj54JwWKnHz8fTZpMpnHsTusN4LDoSOCwMoKKYl64ebfHCntyAncoeqZ+rvH5pMmvf32Q8H5pML2CpuGemYUvoKIYpwe76F2pZ7EY//L+yxuTFuRg2xbo0IFAdYWuI3N9aX8/hYqCYfDrhy/dIEvXGAwHAmOwohS2GlDbfPF2/7C46MfLC5E5sSuWKLaWDg1kW28kaQozyABAfy1qPvGv3aGcWpzfTAoOBFlMcwvdv2pwc6lXPc9LAxD57YMoyq3dZl8sSjpYMkgOhHyIP7tspcTm5tjK2kwIjL2oJGbQEh6zVRJ2RQ9KCo4/kFxvNOwNtsI6Da0g+cl7s7/FOjK2OvZXjSNw88V60P/7hFaX09NjAqe96K9G62yCDQ6uyFmB9eYGwmY2143Ib4oudnQeieX4XXqSw9VL6Q8JzAKgYJE1yEyH42DNb0IOBLtnYAnwJ2ccaiWZYzDPgV1F7YeBOBWAyMF7UYzW7MiJC6cV/wt7Qp6PBK1zRyYMISDxyOZ29dK9ySBMGQB1lDpBWjL0geM+/Vf6RPcwkLO+F1Zz5WIO0Nz+av5Ca2YAGQnfCukMn7naQa6MeEAFUkxcafETEefqVNvZe+6ttZkAhB1DBSD4HxCl5AK+WxylMd8fuWX6abLHtvfOX+zMBkC1i/8Lj1wJp2FlHECgt9P9XQ6TVZ5z5Fa6txxCW3vnW53qAIIF0G0czDDwvLqcRuBK9OeW2jwcYVAGNgBRwQK++BA6t4Iv31qb/Y40Alfl3Xvff3tCuYLwrhiA+ObZi51yWZD7DmBoaJ8RGIIsKFZUdiy9r3AKZlgTEKlLUg8QISqXBTXtOjB0YTRIwLBpMIGiIjMapx5Ewr2EaTNPHWoJR+wu/3GnW84F2fBIynUBA4wOQpNkpxDc8v0kRYNtZrDrV35PNuVZHUpIXYlPaYBZ1jcgBUEInKNXMtwkTNMlIPjyabgvTUQABUN70gkeCX2ZPtUYMKUovjSAuudhl4oegmuFQxq6JJB7MUP53CrngoGEwOdSK42sbptrGkR8H+sUAqqishSAjAq/QEgCmNKF5OePw/s7FxbWedsVncJojC0PorwFcCzqiyINrP5AwHB79jHgS6z/FTQqOUCxEsIkHngkACKh7E7SXBubd+YWcP2AK7vOBzgVJlXYvDSAerG3EGuP84wJDE3h9uxdANpuehDjqyz45sgdPjtrF6jgsBkRJ0/QQug5sQIPVYgBT7Y4ybw+6oL/H48LvEwLsuLzx8IDCL41p6nICpWi/Ln+AzJQt2A/FAe6AAAAAElFTkSuQmCC" alt="Osoba" class="promo-person">
+          <span class="promo-plus">+</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAmCAYAAAClI5npAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAS6SURBVHgBtVfvbhtFEJ9Z2xQkJByhIiACHSChUEHjIFEaFSnniA9ISCh9AocnoH2CxE9QngDCE6T9wsfG+QAo344iICJIvogWKoSUID5Ayd0OM7O79tnYzZ2bTmLf3t3u7G/nz2/GeP+jeUIAshbAWvxz/su7c3CK/PTOa+tE+AnPb4GFPllz64F50F1K0mOoKIY/qY4QGQc0+3Gz+bAFB5df3eDLZzx5kXHzH77C39ca2bltmEEMIKTEWpC1CIInn3p6cdrkfhwxONyUMfEiHoMb69fKd28uxFBRDCvaFT0k2hhEDnB12uTsH2jpAOUP3e5iA/eN1toYKooBY3pOj54JwWKnHz8fTZpMpnHsTusN4LDoSOCwMoKKYl64ebfHCntyAncoeqZ+rvH5pMmvf32Q8H5pML2CpuGemYUvoKIYpwe76F2pZ7EY//L+yxuTFuRg2xbo0IFAdYWuI3N9aX8/hYqCYfDrhy/dIEvXGAwHAmOwohS2GlDbfPF2/7C46MfLC5E5sSuWKLaWDg1kW28kaQozyABAfy1qPvGv3aGcWpzfTAoOBFlMcwvdv2pwc6lXPc9LAxD57YMoyq3dZl8sSjpYMkgOhHyIP7tspcTm5tjK2kwIjL2oJGbQEh6zVRJ2RQ9KCo4/kFxvNOwNtsI6Da0g+cl7s7/FOjK2OvZXjSNw88V60P/7hFaX09NjAqe96K9G62yCDQ6uyFmB9eYGwmY2143Ib4oudnQeieX4XXqSw9VL6Q8JzAKgYJE1yEyH42DNb0IOBLtnYAnwJ2ccaiWZYzDPgV1F7YeBOBWAyMF7UYzW7MiJC6cV/wt7Qp6PBK1zRyYMISDxyOZ29dK9ySBMGQB1lDpBWjL0geM+/Vf6RPcwkLO+F1Zz5WIO0Nz+av5Ca2YAGQnfCukMn7naQa6MeEAFUkxcafETEefqVNvZe+6ttZkAhB1DBSD4HxCl5AK+WxylMd8fuWX6abLHtvfOX+zMBkC1i/8Lj1wJp2FlHECgt9P9XQ6TVZ5z5Fa6txxCW3vnW53qAIIF0G0czDDwvLqcRuBK9OeW2jwcYVAGNgBRwQK++BA6t4Iv31qb/Y40Alfl3Xvff3tCuYLwrhiA+ObZi51yWZD7DmBoaJ8RGIIsKFZUdiy9r3AKZlgTEKlLUg8QISqXBTXtOjB0YTRIwLBpMIGiIjMapx5Ewr2EaTNPHWoJR+wu/3GnW84F2fBIynUBA4wOQpNkpxDc8v0kRYNtZrDrV35PNuVZHUpIXYlPaYBZ1jcgBUEInKNXMtwkTNMlIPjyabgvTUQABUN70gkeCX2ZPtUYMKUovjSAuudhl4oegmuFQxq6JJB7MUP53CrngoGEwOdSK42sbptrGkR8H+sUAqqishSAjAq/QEgCmNKF5OePw/s7FxbWedsVncJojC0PorwFcCzqiyINrP5AwHB79jHgS6z/FTQqOUCxEsIkHngkACKh7E7SXBubd+YWcP2AK7vOBzgVJlXYvDSAerG3EGuP84wJDE3h9uxdANpuehDjqyz45sgdPjtrF6jgsBkRJ0/QQug5sQIPVYgBT7Y4ybw+6oL/H48LvEwLsuLzx8IDCL41p6nICpWi/Ln+AzJQt2A/FAe6AAAAAElFTkSuQmCC" alt="Osoba" class="promo-person">
+          <span class="promo-equals">=</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAjCAYAAACHIWrsAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHXSURBVHgB7VZdTsJAEJ7Z1tgXsUfoEeAAEnoDPIH4ZgiJeALgBpgg8U04gdyggAeAI/QIq76QQHed5UcJXdoVfxJjv6Rhuvt985XuzKQIe+AGV56wjq4RZEXdgoSpZNB7OevcbvNyT7UGCuIgenTLJeCARfMW9+9DXV7cZyYtK6BtT7M9eC52zlVwOq490k85TpEhRpGvM7U1CSHBTKGcG9WaDCX9G52ZAtID2w8U+LGd3QU3qOalxSaQCAyBDOk15xNZkShwvzvdXmO7pMhiHqRCemlmq1xxTszQioBDOvj6SoQVsTDVkI51mpZMVaKU0IdEkgy53xmmGnK/zakVWpCQSJU9E4u2ivfRBOpzMN0iL961EfBSk3CIYlXu6lJxjCNBPfDNa7Hb0+XW9uE23KBWWrVINN2tuA9OlYpjWWxcHYl6S/vyoRvU3Zkzc8EQzszhm4SHaG1pzSfHc9szFQm2UGfTXMd10jZMteQVsoSJ8gNAj8Ev4z8YJjTvt4O8bBRHBQDz0kZw3nuMCbtN2h4YwzGZ038cy9F2Mq5WGLALE4EA0d/MyUN0y08MlDQHEUomQuKOtuJP67LGzwwzw8wwM/w6lsObPtt7FA5NBAiLcBMfonsD2P7NqiyPUzsAAAAASUVORK5CYII=" alt="Union" class="promo-union">
+        </div>
+        <p class="promo-text">
+          Čím víc nás bude, tím<br>
+          lepších cen dosáhneme.
+        </p>
+      </div>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <h3 class="benefit-card-title">POJIŠTĚNÍ</h3>
+        <img src="/OkRiders/assets/shield-DTcWkXI0.png" alt="Pojištění" class="benefit-card-image shield">
+        <button class="benefit-card-button">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="benefit-card">
+        <h3 class="benefit-card-title">TANKOVÁNÍ</h3>
+        <img src="/OkRiders/assets/fuelGun-BXTP-9Uz.png" alt="Tankování" class="benefit-card-image fuelgun">
+        <button class="benefit-card-button">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="benefit-card">
+        <h3 class="benefit-card-title">FINANCOVÁNÍ<br>VOZIDLA</h3>
+        <img src="/OkRiders/assets/carHand-02LeVKoN.png" alt="Financování vozidla" class="benefit-card-image carhand">
+        <button class="benefit-card-button">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="benefit-card">
+        <h3 class="benefit-card-title">NÁHRADNÍ DÍLY<br>A DOPLŇKY</h3>
+        <img src="/OkRiders/assets/wash-t9JvV22G.png" alt="Náhradní díly" class="benefit-card-image wash">
+        <button class="benefit-card-button">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="benefit-card">
+        <h3 class="benefit-card-title">PNEUMATIKY<br>A DISKY</h3>
+        <img src="/OkRiders/assets/tire-CLZ6RpYx.png" alt="Pneumatiky" class="benefit-card-image tire">
+        <button class="benefit-card-button">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="benefit-card">
+        <h3 class="benefit-card-title">AUTOMYČKY</h3>
+        <img src="/OkRiders/assets/water-LvM4SUmj.png" alt="Automyčky" class="benefit-card-image water">
+        <button class="benefit-card-button">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="benefits-grid-footer">
+      <div class="benefits-footer">
+        <p class="benefits-footer-text">
+          <span class="desktop-text">Servisy, Oleje, STK, Wrap centra, Zabezpečení vozu, Autoškoly… <br>
+          Jsme na začátku, další partneři budou přibývat..</span>
+          <span class="mobile-text">Servisy, Oleje, STK, Wrap centra , <br> Zabezpečení vozu, Autoškoly… Jsme na <br> začátku, další partneři budou přibývat..</span>
+        </p>
+      </div>
+
+      <button class="promo-button">ZOBRAZIT VÍCE</button>
+    </div>
+  </section>
+
+  <!-- Functions Section -->
+  <section class="functions">
+    <h2 class="functions-title">
+      FUNKCE<br>
+      APLIKACE
+    </h2>
+
+    <div class="function-item">
+      <div class="function-content">
+        <h3 class="function-heading">SKENER DOKUMENTŮ</h3>
+        <p class="function-subheading">a dokladů potřebných k vozidlu</p>
+        <p class="function-description">
+          Mějtě při sobě všechny důležité doklady ke svému vozu!
+        </p>
+        <p class="function-detail">
+          Naskenujte si Zelenou kartu, Řidičský průkaz, Tehcnický průkaz, Smlouvy, Účtenky za tankování a další dokumenty, které uznáte za vhodné.
+        </p>
+      </div>
+      <img src="/OkRiders/assets/function1-B-lQN7hk.svg" alt="Skener dokumentů" class="function-1">
+    </div>
+
+    <div class="function-item function-item-reverse">
+      <div class="function-content">
+        <h3 class="function-heading">SROVNÁVAČ <br> POJIŠTĚNÍ</h3>
+        <p class="function-subheading pt-10">Nepřeplácejte na pojištění auta!</p>
+        <p class="function-detail mb-8">
+          Hlídejte za Vás termíny i ceny!
+        </p>
+        <p class="function-detail">
+          Notifikace Vám připomene vypršení Vaší Smlouvy daoveden, spolehčit. Zároveň mimčiujeme ceny pro konitých od
+          jiných pojišťoven.
+        </p>
+      </div>
+      <img src="/OkRiders/assets/function2-Ku8zns5Y.svg" alt="Srovnávač pojištění" class="function-2">
+    </div>
+
+    <div class="function-item">
+      <div class="function-content">
+        <h3 class="function-heading">ASISTENCE<br>V PŘÍPADĚ NEHODY</h3>
+        <p class="function-subheading mt-8">Zvládněte dopravní nehodu lépe.</p>
+        <p class="function-detail mb-8">
+          Dopravní nehoda je vždy nepříjemná situace. Pomůžeme Vám s jejím snadnějším zvládnutí i s likvidací pojistné události.
+        </p>
+        <p class="function-detail">
+          Provedeme Vás jednotlivými kroky a s našim <strong>Elektronickým hlášení o nehodě</strong> Vám usnadníme také hlášení pojistné události pojišťovně.
+        </p>
+      </div>
+      <img src="/OkRiders/assets/function3-DW5D0A4b.svg" alt="Asistence v případě nehody" class="function-3">
+    </div>
+
+    <div class="function-item function-item-reverse">
+      <div class="function-content">
+        <h3 class="function-heading">UPOZORNĚNÍ KONCE<br>PLATNOSTI</h3>
+        <p class="function-subheading">Dálniční známky, STK, Parkovací karty, Pojištění</p>
+        <p class="function-description">
+          Nepropásněte žádné důležité termíny spojené s Vašim autem!
+        </p>
+        <p class="function-detail">
+       Nastavte si v aplikaci termíny a my budeme vše hlídat za Vás. Zašleme Vám vždy včas upozornění na blížící se konec platnosti a vyhnete se tak jakýmkoliv komplikacím, nebo pokutám, spojeným s prošvihnutím lhůty.
+        </p>
+      </div>
+      <img src="/OkRiders/assets/function4-BDeTCSwe.svg" alt="Funkce 4" class="function-4">
+    </div>
+
+    <div class="function-item">
+      <div class="function-content">
+        <h3 class="function-heading">AUTO V KAPSE</h3>
+        <p class="function-subheading mt-8">Vždy mějte všechny informace o svém voze k dispozici!</p>
+        <p class="function-detail">
+          Kompletní evidence Vašich vozidel. Technické údaje o vozidle, VIN kód, stav tachometru, informace o smlouvách, o pojištění máte k dispozici na jedno kliknutí.
+        </p>
+      </div>
+      <img src="/OkRiders/assets/function5-C5jtQCon.svg" alt="Funkce 5" class="function-5">
+    </div>
+
+  </section>
+
+  <!-- Advertise Section -->
+  <section class="advertise">
+    <div class="advertise-content">
+      <div class="advertise-left">
+        <img src="/OkRiders/assets/advertiseLogo-BYo2_Z-8.svg" alt="Brand Riders" class="advertise-logo">
+        <h2 class="advertise-title">
+          <span class="desktop-text">MOŽNOST VÝDĚLKU <br> REKLAMOU</span>
+          <span class="mobile-text">Možnost <br> výdělku <br> reklamou</span>
+        </h2>
+        <p class="advertise-subheading">
+          Nabídněte své auto k inzerci<br>
+          a získejte až <span class="advertise-badge">300 EUR</span> měsíčně!
+        </p>
+        <p class="advertise-description">
+          <span class="desktop-text">Vydělávejte peníze při svých běžných cestách.<br>
+          Férová odměna, majitel schvaluje navrhovanou kampaň.</span>
+          <span class="mobile-text">Vydělávejte peníze při svých běžných cestách. Férová odměna, majitel schvaluje navrhovanou kampaň.</span>
+        </p>
+        <button class="advertise-button">ZJISTIT VÍCE</button>
+      </div>
+      <div class="advertise-right">
+        <img src="/OkRiders/assets/advertiseCar-4a5zBCrp.png" alt="Advertise Car" class="advertise-car">
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions Section -->
+  <section class="questions">
+    <h2 class="questions-title">NAJČASTEJŠIE OTÁZKY</h2>
+    
+    <div class="question-item">
+      <button class="question-button">
+        <span class="question-text">Ako sa môžem stať Brand Riders vodičom?</span>
+        <i class="fas fa-chevron-down question-icon"></i>
+      </button>
+      <div class="question-answer">
+        <p class="question-answer-text">
+          Je to jednoduché. Stiahnite si našu aplikáciu OK Riders. Zaregistrujte sa a zvoľte možnosť využitia aplikácie, kde ponúknete svoje auto potenciálnym inzerentom. Registrácia je zdarma a k ničomu vás nezaväzuje. Naopak môžete čerpať množstvo výhod určených iba pre komunitu OK Riders.
+        </p>
+      </div>
+    </div>
+
+    <div class="question-item">
+      <button class="question-button">
+        <span class="question-text">Vyhovuje moje auto vašim požiadavkám?</span>
+        <i class="fas fa-chevron-down question-icon"></i>
+      </button>
+      <div class="question-answer">
+        <p class="question-answer-text">
+          Je to jednoduché. Stiahnite si našu aplikáciu OK Riders. Zaregistrujte sa a zvoľte možnosť využitia aplikácie, kde ponúknete svoje auto potenciálnym inzerentom. Registrácia je zdarma a k ničomu vás nezaväzuje. Naopak môžete čerpať množstvo výhod určených iba pre komunitu OK Riders.
+        </p>
+      </div>
+    </div>
+
+    <div class="question-item">
+      <button class="question-button">
+        <span class="question-text">Je registrácia nejako spoplatená?</span>
+        <i class="fas fa-chevron-down question-icon"></i>
+      </button>
+      <div class="question-answer">
+        <p class="question-answer-text">
+          Je to jednoduché. Stiahnite si našu aplikáciu OK Riders. Zaregistrujte sa a zvoľte možnosť využitia aplikácie, kde ponúknete svoje auto potenciálnym inzerentom. Registrácia je zdarma a k ničomu vás nezaväzuje. Naopak môžete čerpať množstvo výhod určených iba pre komunitu OK Riders.
+        </p>
+      </div>
+    </div>
+
+    <p class="questions-footer">ZOBRAZIT VŠETKY</p>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <div class="footer-logo-brands-wrapper">
+          <div class="footer-logo-social-column">
+            <img src="data:image/svg+xml,%3csvg%20width='183'%20height='36'%20viewBox='0%200%20183%2036'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_5172_4137)'%3e%3cpath%20d='M6.19248%200L0%2035.117H54.7316L60.9241%200H6.19248Z'%20fill='url(%23paint0_linear_5172_4137)'/%3e%3cpath%20d='M67.1144%200L60.9219%2035.117H176.805L182.998%200H67.1144Z'%20fill='url(%23paint1_linear_5172_4137)'/%3e%3cpath%20d='M84.8815%2024.9912C85.2209%2026.2928%2085.5319%2026.9433%2086.1823%2027.8204L86.1259%2028.1598H80.1861C79.7904%2027.6503%2079.5921%2027.113%2079.3092%2026.0944L78.6584%2023.4918C78.3191%2022.0774%2077.5837%2021.4547%2076.3675%2021.4547H75.2646L74.0766%2028.1598H68.4482L72.0399%207.79053H79.3656C84.2303%207.79053%2087.3981%2010.167%2087.3981%2013.7318C87.3981%2016.6738%2085.2769%2018.6541%2082.3069%2019.4184V19.5316C83.1838%2020.0125%2083.8342%2020.9178%2084.2017%2022.3608L84.8807%2024.9916L84.8815%2024.9912ZM78.0648%2016.9568C80.4972%2016.9568%2081.6569%2015.91%2081.6569%2014.4388C81.6569%2013.2788%2080.6386%2012.4585%2078.7152%2012.4585H76.7922L75.9718%2016.9568H78.0648Z'%20fill='white'/%3e%3cpath%20d='M96.9014%207.79053L93.3093%2028.1598H87.6523L91.2445%207.79053H96.901H96.9014Z'%20fill='white'/%3e%3cpath%20d='M107.224%207.79053C113.898%207.79053%20118.254%2011.525%20118.254%2016.9568C118.254%2023.6897%20112.682%2028.1598%20104.791%2028.1598H96.5322L100.124%207.79053H107.223H107.224ZM112.484%2017.2962C112.484%2014.6649%20110.618%2012.6%20106.658%2012.6H104.933L103.037%2023.3503H104.96C109.882%2023.3503%20112.484%2020.8323%20112.484%2017.2962H112.484Z'%20fill='white'/%3e%3cpath%20d='M136.979%207.79053L136.13%2012.5436H127.249L126.74%2015.5142H134.49L133.641%2020.2672H125.92L125.354%2023.4076H134.546L133.698%2028.1606H118.849L122.441%207.79134H136.979V7.79053Z'%20fill='white'/%3e%3cpath%20d='M152.39%2024.9912C152.729%2026.2928%20153.04%2026.9433%20153.691%2027.8204L153.634%2028.1598H147.695C147.299%2027.6503%20147.101%2027.113%20146.818%2026.0944L146.167%2023.4918C145.828%2022.0774%20145.093%2021.4547%20143.876%2021.4547H142.774L141.586%2028.1598H135.957L139.549%207.79053H146.875C151.739%207.79053%20154.907%2010.167%20154.907%2013.7318C154.907%2016.6738%20152.786%2018.6541%20149.816%2019.4184V19.5316C150.693%2020.0125%20151.343%2020.9178%20151.711%2022.3608L152.39%2024.9916L152.39%2024.9912ZM145.574%2016.9568C148.006%2016.9568%20149.165%2015.91%20149.165%2014.4388C149.165%2013.2788%20148.148%2012.4585%20146.224%2012.4585H144.301L143.481%2016.9568H145.574Z'%20fill='white'/%3e%3cpath%20d='M173.859%208.89376L171.483%2013.5335C169.504%2012.883%20166.873%2012.3171%20165.006%2012.3171C163.14%2012.3171%20162.461%2012.6847%20162.461%2013.3925C162.461%2014.1003%20162.97%2014.6371%20165.771%2015.5707C170.324%2017.0701%20172.333%2019.0504%20172.333%2021.8795C172.333%2025.5572%20169.448%2028.4996%20163.056%2028.4996C159.973%2028.4996%20156.72%2027.9619%20153.948%2027.0002L156.296%2022.3322C158.361%2023.011%20160.906%2023.6333%20163.339%2023.6333C165.403%2023.6333%20166.167%2023.096%20166.167%2022.3604C166.167%2021.6248%20165.432%2021.1439%20162.688%2020.2951C158.163%2018.8807%20156.381%2016.9004%20156.381%2014.0712C156.381%2010.2803%20159.294%207.45117%20165.007%207.45117C167.892%207.45117%20171.484%208.07351%20173.86%208.89417L173.859%208.89376Z'%20fill='white'/%3e%3cpath%20d='M30.3815%2016.6855C30.3815%2023.7013%2025.2057%2028.4826%2018.474%2028.4826C12.9871%2028.4826%209.05566%2024.8332%209.05566%2019.2317C9.05566%2012.2158%2014.2315%207.43457%2020.9632%207.43457C26.4501%207.43457%2030.3815%2011.3952%2030.3815%2016.6855ZM18.8133%2023.4188C22.0943%2023.4188%2024.6113%2020.7029%2024.6113%2016.8838C24.6113%2014.3094%2023.0558%2012.4988%2020.6234%2012.4988C17.3424%2012.4988%2014.8255%2015.2147%2014.8255%2019.0338C14.8255%2021.6082%2016.3809%2023.4188%2018.8133%2023.4188Z'%20fill='white'/%3e%3cpath%20d='M44.1253%2017.1668L50.0365%2028.1437H43.7573L39.5994%2020.6465L37.9307%2022.2874L36.9124%2028.1437H31.2559L34.848%207.77441H40.5045L39.1187%2015.5827L46.6704%207.77441H53.1757L44.1248%2017.1668H44.1253Z'%20fill='white'/%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_5172_4137'%20x1='0'%20y1='17.5585'%20x2='60.9241'%20y2='17.5585'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23C32029'/%3e%3cstop%20offset='1'%20stop-color='%23D82027'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint1_linear_5172_4137'%20x1='60.9219'%20y1='17.5585'%20x2='182.998'%20y2='17.5585'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23D82027'/%3e%3cstop%20offset='1'%20stop-color='%23EB3E24'/%3e%3c/linearGradient%3e%3cclipPath%20id='clip0_5172_4137'%3e%3crect%20width='183'%20height='35.117'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e" alt="OK Riders" class="footer-logo">
+            
+            <div class="footer-social mobile-only-flex">
+              <a href="#" class="social-icon"><img src="/OkRiders/assets/instagram-9y4SUahD.svg" alt="Instagram"></a>
+              <a href="#" class="social-icon"><img src="data:image/svg+xml,%3csvg%20width='16'%20height='30'%20viewBox='0%200%2016%2030'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M12.646%204.93363H15.4397V0.208087C14.0871%200.0674311%2012.728%20-0.00201249%2011.368%204.43786e-05C7.32608%204.43786e-05%204.56208%202.46684%204.56208%206.98434V10.8777H0V16.1679H4.56208V29.7204H10.0306V16.1679H14.5779L15.2614%2010.8777H10.0306V7.50444C10.0306%205.94412%2010.4467%204.93363%2012.646%204.93363Z'%20fill='%23FAFAFA'/%3e%3c/svg%3e" alt="Facebook"></a>
+              <a href="#" class="social-icon"><img src="data:image/svg+xml,%3csvg%20width='30'%20height='30'%20viewBox='0%200%2030%2030'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M25.052%2025.0621H20.7024V18.2367C20.7024%2016.6091%2020.6684%2014.5175%2018.4279%2014.5175C16.1598%2014.5175%2015.8142%2016.2829%2015.8142%2018.1163V25.0612H11.4591V11.0271H15.6424V12.9414H15.6984C16.2829%2011.8358%2017.7046%2010.6733%2019.8257%2010.6733C24.2378%2010.6733%2025.0566%2013.5783%2025.0566%2017.3554V25.0612L25.052%2025.0621ZM6.53871%209.10916C5.13539%209.10916%204.01053%207.97419%204.01053%206.57639C4.01053%205.18318%205.13999%204.05005%206.53871%204.05005C7.93743%204.05005%209.07056%205.18318%209.07056%206.57639C9.07056%207.97419%207.93743%209.10916%206.53871%209.10916ZM8.72042%2025.0621H4.35608V11.028H8.72042V25.0621ZM27.2356%200H2.16885C0.971387%200%200%200.947492%200%202.12014V27.2889C0%2028.4615%200.971387%2029.409%202.16885%2029.409H27.231C28.4266%2029.409%2029.4081%2028.4615%2029.4081%2027.2889V2.12014C29.4081%200.947492%2028.4266%200%2027.231%200L27.2356%200Z'%20fill='%23FAFAFA'/%3e%3c/svg%3e" alt="LinkedIn"></a>
+            </div>
+          </div>
+          
+          <div class="footer-brands-mobile">
+            <div class="footer-brand-item">
+              <p class="footer-brand-text">Inzerujte s námi</p>
+              <img src="/OkRiders/assets/brandcarsLogo-BQ5ZUC_1.svg" alt="Brand Cars" class="footer-brand-logo">
+            </div>
+            <div class="footer-brand-item">
+              <p class="footer-brand-text">Vydělávejte s námi</p>
+              <img src="/OkRiders/assets/brandriderLogo-DCKBujeu.svg" alt="Brand Riders" class="footer-brand-logo">
+            </div>
+          </div>
+        </div>
+
+        <p class="footer-copyright desktop-text">
+          © OK Riders s.r.o., IČ: 23567476,<br>
+          Západní Předměstí 8/2,<br>
+          Východní Předměstí<br>
+          (Jižní 2 Slovany), 326 00 Plzeň
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <ul class="footer-links">
+          <li><a href="#">O aplikaci</a></li>
+          <li><a href="#">Registrace</a></li>
+          <li><a href="#">Slevy a benefity</a></li>
+          <li><a href="#">Funkce aplikace</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <ul class="footer-links">
+          <li><a href="#">Kontakt</a></li>
+          <li><a href="#">Slovník pojmů</a></li>
+          <li><a href="#">Ochrana osobních údajů</a></li>
+          <li><a href="#">Dokumenty ke stažení</a></li>
+        </ul>
+      </div>
+
+      <p class="footer-copyright  mobile-text">
+          © OK Riders s.r.o., IČ: 23567476,<br>
+          Západní Předměstí 8/2,<br>
+          Východní Předměstí<br>
+          (Jižní 2 Slovany), 326 00 Plzeň
+        </p>
+
+
+      <div class="footer-column desktop-only">
+        <div class="footer-social">
+          <a href="#" class="social-icon"><img src="/OkRiders/assets/instagram-9y4SUahD.svg" alt="Instagram"></a>
+          <a href="#" class="social-icon"><img src="data:image/svg+xml,%3csvg%20width='16'%20height='30'%20viewBox='0%200%2016%2030'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M12.646%204.93363H15.4397V0.208087C14.0871%200.0674311%2012.728%20-0.00201249%2011.368%204.43786e-05C7.32608%204.43786e-05%204.56208%202.46684%204.56208%206.98434V10.8777H0V16.1679H4.56208V29.7204H10.0306V16.1679H14.5779L15.2614%2010.8777H10.0306V7.50444C10.0306%205.94412%2010.4467%204.93363%2012.646%204.93363Z'%20fill='%23FAFAFA'/%3e%3c/svg%3e" alt="Facebook"></a>
+          <a href="#" class="social-icon"><img src="data:image/svg+xml,%3csvg%20width='30'%20height='30'%20viewBox='0%200%2030%2030'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M25.052%2025.0621H20.7024V18.2367C20.7024%2016.6091%2020.6684%2014.5175%2018.4279%2014.5175C16.1598%2014.5175%2015.8142%2016.2829%2015.8142%2018.1163V25.0612H11.4591V11.0271H15.6424V12.9414H15.6984C16.2829%2011.8358%2017.7046%2010.6733%2019.8257%2010.6733C24.2378%2010.6733%2025.0566%2013.5783%2025.0566%2017.3554V25.0612L25.052%2025.0621ZM6.53871%209.10916C5.13539%209.10916%204.01053%207.97419%204.01053%206.57639C4.01053%205.18318%205.13999%204.05005%206.53871%204.05005C7.93743%204.05005%209.07056%205.18318%209.07056%206.57639C9.07056%207.97419%207.93743%209.10916%206.53871%209.10916ZM8.72042%2025.0621H4.35608V11.028H8.72042V25.0621ZM27.2356%200H2.16885C0.971387%200%200%200.947492%200%202.12014V27.2889C0%2028.4615%200.971387%2029.409%202.16885%2029.409H27.231C28.4266%2029.409%2029.4081%2028.4615%2029.4081%2027.2889V2.12014C29.4081%200.947492%2028.4266%200%2027.231%200L27.2356%200Z'%20fill='%23FAFAFA'/%3e%3c/svg%3e" alt="LinkedIn"></a>
+        </div>
+        
+        <p class="footer-brand-text">Inzerujte s námi</p>
+        <img src="/OkRiders/assets/brandcarsLogo-BQ5ZUC_1.svg" alt="Brand Cars" class="footer-brand-logo">
+        
+        <p class="footer-brand-text">Vydělávejte s námi</p>
+        <img src="/OkRiders/assets/brandriderLogo-DCKBujeu.svg" alt="Brand Riders" class="footer-brand-logo">
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
